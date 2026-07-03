@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data and models
+data/
+models/
+*.csv
+*.pkl
+*.joblib
+
+# Streamlit specific
+.streamlit/
+streamlit_app.log
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local

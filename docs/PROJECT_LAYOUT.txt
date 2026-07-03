@@ -1,0 +1,187 @@
+INTELLIGENT LOAN APPROVAL SYSTEM - PROJECT LAYOUT (v4.0.0)
+============================================================
+
+Intelligent_Loan_Approval_System/
+│
+├── 📄 README.md                          Main project documentation
+├── 📄 QUICKSTART.md                      Quick start guide (30 seconds)
+├── 📄 REFACTORING_SUMMARY.md             Detailed refactoring report
+├── 📄 requirements.txt                   Python dependencies
+│
+├── 🚀 backend/
+│   ├── 📄 main.py                        ★ FastAPI application entry point
+│   ├── 📄 schemas.py                     Request/response data models
+│   ├── 📄 database.py                    Database configuration
+│   ├── 📄 llm_config.py                  LLM configuration (optional)
+│   ├── 📄 requirements.txt               Backend dependencies
+│   │
+│   ├── 🎯 core/                          ★ Core business logic
+│   │   ├── decision_engine.py            Loan decision logic (360 lines)
+│   │   ├── financial_calculator.py       Financial calculations (180 lines)
+│   │   └── __init__.py                   Module exports
+│   │
+│   ├── ⚙️ services/                       ★ Business services layer
+│   │   ├── loan_processor.py             Application processor (115 lines)
+│   │   └── __init__.py                   Module exports
+│   │
+│   ├── 📦 infrastructure/                Future: database, cache, etc.
+│   ├── 🏷️ schemas/                       Future: pydantic schemas
+│   ├── 🤖 agents/                        Legacy LLM agents (optional)
+│   │   ├── applicant_profile_agent.py
+│   │   ├── financial_risk_agent.py
+│   │   ├── loan_decision_agent.py
+│   │   ├── compliance_orchestrator.py
+│   │   └── ... (v2 variants)
+│   │
+│   ├── 🔧 mcp_server.py                  Optional MCP server
+│   ├── 🔧 decision_mcp_server.py         Optional decision MCP
+│   └── __init__.py                       Package initialization
+│
+├── 🎨 ui/
+│   ├── pages/                            HTML pages
+│   │   ├── loan_application_form.html    ★ Main application form
+│   │   └── dashboard.html                Results dashboard
+│   ├── styles/                           CSS files (optional)
+│   └── scripts/                          JavaScript (optional)
+│
+├── ⚙️ config/
+│   └── application_config.py             ★ Centralized configuration
+│       ├── API settings
+│       ├── Risk thresholds
+│       ├── Eligibility criteria
+│       ├── Employment/location weights
+│       └── Feature toggles
+│
+├── 🧪 tests/
+│   ├── unit/                             Unit tests
+│   │   └── test_decision_engine.py       (optional)
+│   └── integration/
+│       └── test_loan_api.py              (optional)
+│
+├── 🔨 scripts/
+│   ├── start_system.sh                   ★ Start both services
+│   ├── setup_mysql.py                    MySQL initialization
+│   ├── verify_setup.py                   System verification
+│   └── setup_mysql_final.py              MySQL final setup
+│
+├── 📖 docs/
+│   ├── IMPLEMENTATION_GUIDE_V2.md        Implementation details
+│   ├── PROJECT_STRUCTURE.md              Original structure doc
+│   ├── HOW_TO_RUN.md                     Running instructions
+│   ├── SETUP_ENV.md                      Environment setup
+│   ├── INSTALLATION.md                   Installation guide
+│   └── ... (other documentation)
+│
+├── 📋 logs/
+│   ├── backend.log                       Backend API logs
+│   ├── web_server.log                    Web server logs
+│   └── application.log                   Application logs
+│
+├── 🌐 web_server_main.py                 ★ Web server entry point
+├── 📊 venv/                              Python virtual environment
+└── 🗄️ loan_approval.db                   SQLite database
+
+
+KEY FILES (★)
+=============
+
+ENTRY POINTS:
+  backend/main.py              → Start backend API (port 8000)
+  web_server_main.py          → Start web server (port 3000)
+  scripts/start_system.sh      → Start both services
+
+BUSINESS LOGIC:
+  backend/core/decision_engine.py          Decision making logic
+  backend/core/financial_calculator.py     Financial calculations
+  backend/services/loan_processor.py       Service orchestration
+
+CONFIGURATION:
+  config/application_config.py             All settings
+
+USER INTERFACE:
+  ui/pages/loan_application_form.html      Application form
+
+
+API ENDPOINTS
+=============
+
+Health & Status:
+  GET /api/health                          → Health check
+  GET /api/stats                           → Statistics
+
+Applications:
+  POST /api/applications                   → Submit new application
+  GET /api/applications/{applicant_id}     → Get application details
+  GET /api/applications?status=Approved    → List filtered applications
+
+Documentation:
+  GET /api/docs                            → Swagger UI
+  GET /api/redoc                           → ReDoc
+
+
+QUICK COMMANDS
+==============
+
+Start everything:
+  bash scripts/start_system.sh
+
+Stop services:
+  Ctrl+C (in terminal)
+
+Test API:
+  curl -X POST http://localhost:8000/api/applications \
+    -H "Content-Type: application/json" \
+    -d '{"applicant_id":"TEST","age":35,...}'
+
+Access UI:
+  http://localhost:3000
+
+View API docs:
+  http://localhost:8000/api/docs
+
+
+NAMING CONVENTIONS
+==================
+
+Classes:
+  ✓ PascalCase describing role
+  ✓ Examples: LoanDecisionEngine, FinancialCalculator, LoanProcessorService
+
+Methods:
+  ✓ snake_case with action verbs
+  ✓ Prefixes: calculate_, check_, determine_, get_, process_
+  ✓ Examples: calculate_monthly_emi(), check_eligibility()
+
+Constants:
+  ✓ UPPER_CASE with underscores
+  ✓ Examples: RISK_WEIGHTS, ELIGIBILITY_CRITERIA
+
+Variables:
+  ✓ snake_case describing content
+  ✓ Examples: monthly_income, dti_ratio, risk_score
+
+
+ARCHITECTURE LAYERS
+===================
+
+API Layer (backend/main.py)
+  ↓
+Services Layer (backend/services/)
+  ↓
+Core Business Logic (backend/core/)
+  ↓
+Config & Data Models (config/, backend/schemas.py)
+
+
+FILE ORGANIZATION BENEFITS
+==========================
+
+✓ Single source of truth for configuration
+✓ Clear separation of concerns
+✓ Easy to find what you need
+✓ Services are independently testable
+✓ Core logic can be reused
+✓ Professional structure scales well
+✓ New developers understand structure quickly
+✓ Easy to add features
+

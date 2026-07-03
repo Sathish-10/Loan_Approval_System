@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏦 Intelligent Loan Approval System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .results-section {
+            min-height: 400px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .results-section h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .decision-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .decision-box.approved {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .decision-box.rejected {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+
+        .decision-box.review {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+        }
+
+        .decision-box h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .decision-box p {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .metric label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .metric .value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .explanation {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .recommendation-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .recommendation-box strong {
+            color: #1976D2;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-badge.high-confidence {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.medium-confidence {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.low-confidence {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Intelligent Loan Approval System</h1>
+            <p>AI-Powered Loan Decision Engine with Claude Sonnet LLM</p>
+        </div>
+
+        <div class="content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>Loan Application Form</h2>
+                <form id="loanForm">
+                    <div class="form-group">
+                        <label for="applicantId">Applicant ID *</label>
+                        <input type="text" id="applicantId" required placeholder="e.g., APP001">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" required min="18" max="75" placeholder="35">
+                        </div>
+                        <div class="form-group">
+                            <label for="monthlyIncome">Monthly Income ($) *</label>
+                            <input type="number" id="monthlyIncome" required min="1000" placeholder="50000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employmentType">Employment Type *</label>
+                            <select id="employmentType" required>
+                                <option value="">-- Select --</option>
+                                <option value="Salaried">Salaried</option>
+                                <option value="Self-Employed">Self-Employed</option>
+                                <option value="Freelancer">Freelancer</option>
+                                <option value="Retired">Retired</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="creditScore">Credit Score *</label>
+                            <input type="number" id="creditScore" required min="300" max="900" placeholder="750">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="existingLiabilities">Existing Liabilities ($) *</label>
+                            <input type="number" id="existingLiabilities" required min="0" placeholder="100000">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <select id="location" required>
+                                <option value="">-- Select --</option>
+                                <option value="Urban">Urban</option>
+                                <option value="Suburban">Suburban</option>
+                                <option value="Rural">Rural</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="loanAmount">Loan Amount ($) *</label>
+                            <input type="number" id="loanAmount" required min="10000" placeholder="300000">
+                        </div>
+                        <div class="form-group">
+                            <label for="tenureMonths">Tenure (Months) *</label>
+                            <input type="number" id="tenureMonths" required min="6" max="360" placeholder="60">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (%) *</label>
+                        <input type="number" id="interestRate" required min="0" max="25" step="0.1" placeholder="8.5">
+                    </div>
+
+                    <button type="submit" id="submitBtn">Get AI Decision 🤖</button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <h2>AI Decision Results</h2>
+
+                <div class="error" id="errorBox"></div>
+
+                <div class="loading" id="loadingBox">
+                    <div class="spinner"></div>
+                    <p>🔄 Claude Sonnet is analyzing your application...</p>
+                    <p style="font-size: 12px; color: #999; margin-top: 10px;">This may take a few moments</p>
+                </div>
+
+                <div id="decisionContent" style="display: none;">
+                    <div class="decision-box" id="decisionBox">
+                        <h3 id="decisionText"></h3>
+                        <p id="eligibilityText"></p>
+                        <p id="confidenceText"></p>
+                        <span class="status-badge" id="confidenceBadge"></span>
+                    </div>
+
+                    <div class="metrics" id="metricsBox"></div>
+
+                    <div class="recommendation-box">
+                        <strong>📋 Analysis:</strong>
+                        <div id="explanationText" class="explanation" style="margin-top: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api/applications';
+
+        const employmentTypeMap = {
+            'Salaried': 'Salaried',
+            'Self-Employed': 'Self-Employed',
+            'Freelancer': 'Freelancer',
+            'Retired': 'Retired',
+            'Other': 'Other'
+        };
+
+        const locationMap = {
+            'Urban': 'Urban',
+            'Suburban': 'Suburban',
+            'Rural': 'Rural'
+        };
+
+        document.getElementById('loanForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                applicant_id: document.getElementById('applicantId').value,
+                age: parseInt(document.getElementById('age').value),
+                monthly_income: parseFloat(document.getElementById('monthlyIncome').value),
+                employment_type: document.getElementById('employmentType').value,
+                credit_score: parseInt(document.getElementById('creditScore').value),
+                existing_liabilities: parseFloat(document.getElementById('existingLiabilities').value),
+                location: document.getElementById('location').value,
+                loan_amount: parseFloat(document.getElementById('loanAmount').value),
+                tenure_months: parseInt(document.getElementById('tenureMonths').value),
+                interest_rate: parseFloat(document.getElementById('interestRate').value)
+            };
+
+            // Show results section and loading
+            document.getElementById('resultsSection').classList.add('show');
+            document.getElementById('loadingBox').classList.add('show');
+            document.getElementById('decisionContent').style.display = 'none';
+            document.getElementById('errorBox').classList.remove('show');
+            document.getElementById('submitBtn').disabled = true;
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail?.message || 'Error processing application');
+                }
+
+                // Hide loading
+                document.getElementById('loadingBox').classList.remove('show');
+
+                // Display results
+                displayResults(data);
+
+            } catch (error) {
+                document.getElementById('loadingBox').classList.remove('show');
+                showError(error.message);
+            } finally {
+                document.getElementById('submitBtn').disabled = false;
+            }
+        });
+
+        function displayResults(data) {
+            const decision = data.approval_decision;
+
+            // Determine decision type for styling
+            let decisionType = 'review';
+            if (decision.status.toLowerCase().includes('approved')) {
+                decisionType = 'approved';
+            } else if (decision.status.toLowerCase().includes('reject')) {
+                decisionType = 'rejected';
+            }
+
+            // Set decision box
+            document.getElementById('decisionBox').className = `decision-box ${decisionType}`;
+            document.getElementById('decisionText').textContent = `Decision: ${decision.status}`;
+            document.getElementById('eligibilityText').textContent = `Eligibility: ${decision.is_eligible ? '✅ Eligible' : '❌ Not Eligible'}`;
+            document.getElementById('confidenceText').textContent = `Confidence: ${(decision.confidence * 100).toFixed(1)}%`;
+
+            // Confidence badge
+            const badge = document.getElementById('confidenceBadge');
+            badge.textContent = `Confidence: ${(decision.confidence * 100).toFixed(0)}%`;
+            if (decision.confidence >= 0.8) {
+                badge.className = 'status-badge high-confidence';
+            } else if (decision.confidence >= 0.6) {
+                badge.className = 'status-badge medium-confidence';
+            } else {
+                badge.className = 'status-badge low-confidence';
+            }
+
+            // Metrics
+            const metricsBox = document.getElementById('metricsBox');
+            metricsBox.innerHTML = `
+                <div class="metric">
+                    <label>Monthly EMI</label>
+                    <div class="value">$${data.metrics.monthly_emi.toLocaleString()}</div>
+                </div>
+                <div class="metric">
+                    <label>Debt-to-Income Ratio</label>
+                    <div class="value">${(data.metrics.debt_to_income_ratio * 100).toFixed(1)}%</div>
+                </div>
+                <div class="metric">
+                    <label>Loan-to-Income Ratio</label>
+                    <div class="value">${(data.metrics.loan_to_income_ratio * 100).toFixed(1)}%</div>
+                </div>
+                <div class="metric">
+                    <label>Credit Category</label>
+                    <div class="value">${data.metrics.credit_score_category}</div>
+                </div>
+                <div class="metric">
+                    <label>Approval Score</label>
+                    <div class="value">${(decision.score * 100).toFixed(1)}%</div>
+                </div>
+                <div class="metric">
+                    <label>Risk Level</label>
+                    <div class="value">${data.metrics.credit_score_category}</div>
+                </div>
+            `;
+
+            // Explanation
+            document.getElementById('explanationText').textContent = decision.recommendation;
+
+            // Show decision content
+            document.getElementById('decisionContent').style.display = 'block';
+        }
+
+        function showError(message) {
+            const errorBox = document.getElementById('errorBox');
+            errorBox.textContent = `❌ ${message}`;
+            errorBox.classList.add('show');
+            document.getElementById('decisionContent').style.display = 'none';
+        }
+
+        // Pre-fill with example data for quick testing
+        function fillExampleData() {
+            document.getElementById('applicantId').value = 'TEST' + Math.floor(Math.random() * 10000);
+            document.getElementById('age').value = 35;
+            document.getElementById('monthlyIncome').value = 50000;
+            document.getElementById('employmentType').value = 'Salaried';
+            document.getElementById('creditScore').value = 750;
+            document.getElementById('existingLiabilities').value = 100000;
+            document.getElementById('location').value = 'Urban';
+            document.getElementById('loanAmount').value = 300000;
+            document.getElementById('tenureMonths').value = 60;
+            document.getElementById('interestRate').value = 8.5;
+        }
+
+        // Load example data on page load for demo purposes
+        window.addEventListener('load', () => {
+            // fillExampleData(); // Uncomment to auto-fill for demo
+        });
+    </script>
+</body>
+</html>
